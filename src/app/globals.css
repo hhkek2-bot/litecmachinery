@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --litec-navy: #0b2545;
+  --litec-navy-deep: #071a33;
+  --litec-teal: #00a896;
+  --litec-black: #111418;
+  --litec-gold: #e0b422;
+  --litec-gold-hover: #c89d18;
+  --litec-silver-surface: #f4f6f9;
+  --litec-silver-border: #d5dde7;
+  --litec-muted: #525d6b;
+  --litec-white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--litec-white);
+  color: var(--litec-black);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-barlow), "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  letter-spacing: -0.015em;
+}
