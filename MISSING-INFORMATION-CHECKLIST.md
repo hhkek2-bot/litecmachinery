@@ -5,9 +5,9 @@
 ---
 
 ## 1. Hosting, cPanel Login & DNS Cutover
-- [ ] **Verify cPanel Login Credentials:** Supplied login (`litemac` on `https://litecmachinery.com:2083/`) returned `invalid_login` during Phase 1 inspection. Request updated cPanel login (or DNS Zone Editor access on `ns1519.securen.net` / `ns1520.securen.net`) to apply DNS records without touching `mail.litecmachinery.com`, `MX`, `SPF`, or `MS=ms45729906`.
-- [ ] **GitHub Pages Apex + `www` DNS Setup:** Add all 4 GitHub Pages apex `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) at `@` and `CNAME www -> hhkek2-bot.github.io.`, then enable **Enforce HTTPS** in GitHub Pages settings.
-- [ ] **Optional Security Rotation:** Rotate the cPanel password once DNS cutover is complete.
+- [x] **Verify cPanel Login Credentials & Cut Over DNS:** Logged into `litecmachinery.com:2083` (`litecmac`), separated `mail.litecmachinery.com` to explicit `A 103.224.93.246` (preserving `MX`, `SPF`, `DKIM`, `MS=ms45729906`), set all 4 GitHub Pages apex `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `CNAME www -> hhkek2-bot.github.io.`, and added `TXT google-site-verification=VGiCMCoRb24rLkV9Q99ifsdkOIlI8uxFiLWZOp-FOLQ`.
+- [ ] **GitHub Pages SSL Certificate Approval & Enforce HTTPS:** Apex TTL (`14400s`) was still propagating across upstream Google resolvers; confirm `cert_state: "approved"` and `https_enforced: true` once global DNS cache expires (~2–4 hours), then verify `https://litecmachinery.com/` returns `HTTP/2 200`.
+- [ ] **Optional Security Rotation:** Rotate the cPanel password once DNS/SSL verification is complete.
 
 ---
 
@@ -19,9 +19,9 @@
 ---
 
 ## 3. GA4 & Google Search Console
-- [ ] Create a dedicated GA4 Account (`Litec Machinery`) and Property (`Litec Machinery (litecmachinery.com)`, `MYR`, `(GMT+08:00) Malaysia Time`, `14 months` retention) — never mix into Antbuildz properties.
-- [ ] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.github/workflows/deploy.yml` and push `main`.
-- [ ] Verify `sc-domain:litecmachinery.com` in Google Search Console via manual `TXT` record at `@` in cPanel Zone Editor, submit `https://litecmachinery.com/sitemap.xml`, link GSC to GA4, and import into Bing Webmaster Tools.
+- [x] **Isolated GA4 Property Created:** Account `Litec Machinery` (`421420289`) -> Property `Litec Machinery (litecmachinery.com)` (`570787609`, `MYR`, `(GMT+08:00) Malaysia Time`, `14 months` retention, Measurement ID `G-Z72VQ93EJG`, Stream `16569586470`).
+- [x] **Search Console Verified & Linked to GA4:** `sc-domain:litecmachinery.com` verified via manual DNS `TXT` in cPanel and linked to GA4 Web Stream `16569586470`.
+- [ ] **Submit Sitemaps & Verify GA4 Realtime:** Once `https://litecmachinery.com/` SSL certificate approves, submit `https://litecmachinery.com/sitemap.xml` in Search Console, import into Bing Webmaster Tools (`bing.com/webmasters`), and star `whatsapp_click` / `phone_click` / `email_click` as GA4 Key events after 24–48h.
 
 ---
 

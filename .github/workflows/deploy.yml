@@ -34,7 +34,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://litecmachinery.com
-          NEXT_PUBLIC_GA_MEASUREMENT_ID: ""
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: G-Z72VQ93EJG
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
